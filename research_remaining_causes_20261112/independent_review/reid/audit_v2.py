@@ -30,3 +30,4 @@ with np.load(OUT/'descriptors.npz') as z:
 assert maximum<1e-6
 verify();save('audit_v2.json',dict(passed=True,checked_scores=checked,max_scalar_error=maximum,new_model_calls=0,source_checksums_verified=True,operational_candidates_complete=True,dtype_recovery='Original float32 detector box arithmetic reproduced exactly; independent float64 IoU produces identical identity sets and availability. Original failed auditor and results preserved.',scope='Independent scalar cosine/ranks/availability and recorded frame hashes; stored descriptors shared. No independent neural forward or physical correspondence proof.'))
 print('AUDIT_PASSED',checked,maximum)
+

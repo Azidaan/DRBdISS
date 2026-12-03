@@ -27,3 +27,4 @@ assert maximum<1e-6
 for n,h in p['inputs'].items():assert sha(ROOT/n)==h,n
 verify();save('low_audit.json',dict(passed=True,checked_scores=checked,max_scalar_error=maximum,summary=summary,model_calls=0,threshold_changed=False,scope='Independent scalar cosines/ranks and complete raw-car candidate inventory. Identity IoUsets checked in original float32 and independent float64; no new fulltracker or rejectionpolicy.'))
 print('LOW_AUDIT_PASS',checked,maximum)
+

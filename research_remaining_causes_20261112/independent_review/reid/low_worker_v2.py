@@ -62,3 +62,4 @@ verifylow()
 with (OUT/'low_descriptors.npz').open('xb') as f:np.savez_compressed(f,**arrays)
 save('low_result.json',dict(passed=True,records=records,frames=receipts,descriptors_sha256=sha(OUT/'low_descriptors.npz'),max_previous_descriptor_error=max_descriptor_error,max_previous_score_error=max_score_error,duplicate_roi_exact=duplicate_checked,seconds=time.perf_counter()-began,new_fits=0,new_tracker_calls=0,new_confidence_gate=False))
 status('complete',completed=5,total=5);print('LOW_COMPLETE',sum(len(r['candidates']) for r in records),flush=True)
+
