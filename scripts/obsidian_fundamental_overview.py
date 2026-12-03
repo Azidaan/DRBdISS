@@ -504,9 +504,25 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--vault',type=Path,default=ROOT/'ObsidianFlyVis')
     parser.add_argument('--sarov-only', action='store_true', help='Показать цепочку «Саров» на общем графе и создать её заметки')
+    parser.add_argument('--report-only', action='store_true', help='Опубликовать Отчёт и перечень материалов сравнения')
+    parser.add_argument('--competitors-only', action='store_true', help='Опубликовать отдельную цепочку «Конкуренты»')
+    parser.add_argument('--system-problems', nargs='+', metavar='СN', help='Проверить указанные коды и обновить календарь проблем')
+    parser.add_argument('--problem-calendar', action='store_true', help='Обновить календарь ветви «Проблемы мухи»')
     parser.add_argument('--preserve-note',action='append',default=[])
     parser.add_argument('--authorize-core-dynamics',action='store_true',help='Применить прямо порученное добавление гипотезы Я1')
     args=parser.parse_args()
+    if args.competitors_only:
+        from scripts.obsidian_competitors import publish
+        print(publish(args.vault))
+        return 0
+    if args.problem_calendar or args.system_problems:
+        from scripts.obsidian_level_graph import publish_system_problems
+        print(publish_system_problems(args.vault,args.system_problems or ()))
+        return 0
+    if args.report_only:
+        from scripts.obsidian_report import publish
+        print(publish(args.vault))
+        return 0
     if args.sarov_only:
         from scripts.obsidian_sarov import create_notes, update_graph_filter
         print(create_notes(args.vault))

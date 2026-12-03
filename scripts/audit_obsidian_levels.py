@@ -116,7 +116,7 @@ def audit(vault):
         assert item['finding'] in (vault/matches[0]['path']).read_text(encoding='utf8')
     calendar=read(ROOT/'experiments/hypothesis_calendar.json')['entries']
     assert {k[4:] for k in nodes if k.startswith('hyp:')}==set(calendar)
-    current_weeks=[n for n in nodes.values() if n.get('current_week')]
+    current_weeks=[n for n in nodes.values() if n['section']=='Гипотезы' and n.get('current_week')]
     assert len(current_weeks)==1 and current_weeks[0]['color']=='в-работе'
     for source,item in calendar.items():
         n=nodes['hyp:'+source]

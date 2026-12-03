@@ -142,6 +142,11 @@
           "source": "runs/singleton_two_map_scores_20261108/scores.json",
           "sha256": "edb6fe08f5a8e9e610ec7c34b3b988659d3063b68084fb8f93fbeb0f3a78e0ce",
           "claim": "Узнаёт ли пространственная карта машину после поиска сдвига на двух размеченных парах"
+        },
+        {
+          "source": "runs/flyvis_tracker_gate4/gate_metrics.json",
+          "sha256": "0b7e43a5a8addf1016ea6c42832f18bf9bacbca57a0e030c48e20cf51df82cff",
+          "claim": "13.09.2026 — Ранний прогноз движения не улучшил назначение"
         }
       ],
       "cards": [
@@ -192,7 +197,7 @@
         "P5"
       ],
       "first_seen": "2026-10-28",
-      "updated": "2026-11-14",
+      "updated": "2026-11-29",
       "cases": [
         {
           "date": "2026-10-28",
@@ -661,6 +666,24 @@
             "research_mask_inside_roi_20261114/audit.json"
           ],
           "source_sha256": "78a9d54be7e9f060e480e7849c169f93e0dd0578484284bd65976db0b9a7a282"
+        },
+        {
+          "date": "2026-09-13",
+          "registered": "2026-11-29",
+          "component": "Ранний прогноз движения не улучшил назначение",
+          "fact": "На четырёх полных видео ранний самостоятельный трекер с одинаковыми выходными рамками дал IDF1 40,500% при прогнозе через FlyVis, 40,910% при постоянной скорости и 45,347% при DIS (плотный оптический поток). Число смен номера составило 878, 859 и 467 соответственно.",
+          "limitation": "Раннее построение прогноза по фрагментам. Результат относится к конкретной версии и четырём видео. Изолированный вклад нейронного ядра здесь не измеряли.",
+          "evidence": [
+            "runs/flyvis_tracker_gate4/gate_metrics.json",
+            "runs/flyvis_tracker_motion_gate/motion_source_metrics.json"
+          ],
+          "source_sha256": "0b7e43a5a8addf1016ea6c42832f18bf9bacbca57a0e030c48e20cf51df82cff",
+          "chat_source": {
+            "thread": "01a09665-145a-7f03-8e17-c4fe833978db",
+            "message": "msg_03af92a7a85b04d5016aa5d05dae0887d2ada06045c0802cae",
+            "msk": "2026-09-13T01:22:00.982000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
         }
       ],
       "revisions": [
@@ -737,7 +760,7 @@
         "2. Подтверждено: разрешённая своя связь может проиграть более дешёвому ряду общего решателя. Это отдельная проблема конкуренции, не объяснение отрицательного балла двух своих.",
         "3. Рабочая версия: пространственный поиск и классификация используют несогласованные критерии либо соответствия. Простая максимизация прежней головы не уменьшает ложные разрешения; фиксированная координатная замена со старыми весами также не дала исправления. Причинность не установлена."
       ],
-      "next_check": "Пространственный считыватель пока отложен для накопления результатов. Отчёт dissertation/reports/Сохранение личности объектов — результаты проверок и продолжение.pdf; перенос research_identity_handoff_20261109/ПРОМПТ_НОВОГО_ЧАТА.txt. Следующий рекомендуемый отдельный узел — судьба выбранного трека при обработке дубликатов, сначала проверка актуальности по сохранённым данным. Проблема личности открыта; новый запуск считывателя не разрешён этой записью.",
+      "next_check": "Проверять координаты выбранной рамки отдельно от владельца. Там, где оба владельца доступны, сравнивать независимую видимую часть каждого с одинаковым контролем по изображению.",
       "closure": "На полной согласованной выборке восстановление даёт положительный нижний предел парной HOTA при учёте всех ошибок, а не только числа возвращённых объектов.",
       "evidence": [
         {
@@ -1164,6 +1187,76 @@
           "source": "runs/domain_matched_native_20261109/runtime_audit.json",
           "sha256": "c1bb986abd1a774937afb8928b148138339e2c315d047d4308ef722e817f78dc",
           "claim": "Полный фиксированный пилот и локализация отказов без подмены диагностик реальнымиID"
+        },
+        {
+          "source": "research_sarov_center_history_20261124/verification.json",
+          "sha256": "68aa9fa69a512dedb868e057366727c0becdd447ef7e79a05304b9f9bef47ea9",
+          "claim": "Пять ошибок и влияние внешности"
+        },
+        {
+          "source": "research_sarov_point_reliability_20261125/audit.json",
+          "sha256": "a3ccceb0fc56c18d2a9eff16ebeb6c7f87b2c9a5cb2b9386412c397116597bf1",
+          "claim": "Расхождение прогноза и точек позволило предотвратить подмену машины у номера 5 при сохранении возврата 233."
+        },
+        {
+          "source": "research_sarov_point_reliability_20261125/first_conflict.json",
+          "sha256": "91d90c8d1edb39445fc821f8b41709ab92b6134e3560e381da2acef3ff1ae514",
+          "claim": "Отключение одного допустимого переноса у соседа на кадре 340 восстановило владельца номера 370."
+        },
+        {
+          "source": "research_sarov_contested_assignment_20261125/official_owners.json",
+          "sha256": "ca1f03dfe69216e267abc72f171bf67fefa679163a3c5251fd7e4d5aefde9e23",
+          "claim": "Уточнение случая 370. Передача рамки обнаруживается до назначения, но относительно исторических номеров двух машин она вызвала две смены в официальном оценщике."
+        },
+        {
+          "source": "runs/tracker1_gate_pilot_v2/results.csv",
+          "sha256": "2b8aa46a7e53a0f6d3cb52133e701c6f2fcd46658c71d82a236cad53099620f4",
+          "claim": "13.09.2026 — Уверенность во втором проходе блокировала слабые продолжения"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/stitch_watch/v2/РЕЗУЛЬТАТ.md",
+          "claim": "Проверка владельца на 167 полных видео и подтверждённая причина ложной отмены",
+          "sha256": "8e23cc846e37fc2cb66c4fd960df2280e66758f8d4ace7ad20845a5d80c647b3"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/stitch_watch/v2/single_late_verified.json",
+          "claim": "Одна лишняя отмена на кадре 480 и 76 потерянных правильных назначений",
+          "sha256": "aabcbb46f1913023fc33601bbfa9fefe699023541e8d464d2145cdd8ba9d83c5"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_return_owner/verified.json",
+          "claim": "Первая ступень возвращает чужой номер после пропуска",
+          "sha256": "c2ea78d7344c074924334b95425d4ea82227e1a07ac35270a4c62596166e237d"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/case_review/first_return/result.json",
+          "sha256": "71fa330c1a725aa9a7212dd44f4f782aaa2c6ea749fb0572f10d5d1dd19b8805",
+          "claim": "Прогноз двух потерянных ветвей исключил прежнего владельца"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_limit/result.json",
+          "sha256": "16eaeb19e74d3a5516aa8c0a2e57bd250559a269849ac5f77479888dfc08f011",
+          "claim": "Во второй ступени на 64 реальных слабых измерениях штатная процедура отклонила все пары даже при полном совпадении рамок."
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_lost_pair_history/train.json",
+          "sha256": "353b185e157afedfecb17dfa7551e46a49e464f872649a96eec76fbb3e4e3168",
+          "claim": "На 36 видео правило возвращает 136 правильных назначений. Число смен номера изменилось с 1283 до 1284."
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_duplicate_age/owner_only/result.json",
+          "sha256": "557ea7a3dd1a05a60160c677d7c5e8243af39795fb6ce2c601b052f390613b04",
+          "claim": "При удалении дубликата сохранялся номер соседней ветви"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_pool/result.json",
+          "sha256": "29d166c98cc105af6b4afe52be5c313c43b3d730c9bc3c1c2bd6c561742e2e7b",
+          "claim": "Из 46 пропущенных наблюдений, где нашлась подходящая слабая рамка и был известен прежний владелец, в 37 прежняя ветвь оставалась в памяти. Первый проход не назначил ей сильную рамку, а во второй её не включили из-за состояния «потеряна». Это повторилось в 12 поездках. До сравнения со слабой рамкой дошли четыре прежних владельца."
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_cell/result.json",
+          "sha256": "d62e4514326acf2d570ba13e9bd974aea7c0891165b83d37ea5ac948f570047c",
+          "claim": "Эффект одной цены отдельно измерен до публичного номера и конца трёх видео."
         }
       ],
       "cards": [
@@ -1205,11 +1298,12 @@
         "identity_repair_combined_assignment_20261112",
         "identity_repair_holdout_recovery_20261112",
         "identity_native_assignment_loss_2179_20261112",
-        "association_weights_2179_copy_20261112"
+        "association_weights_2179_copy_20261112",
+        "sarov_point_reliability_20261125"
       ],
       "legacy": [],
       "first_seen": "2026-10-28",
-      "updated": "2026-11-12",
+      "updated": "2026-12-01",
       "cases": [
         {
           "date": "2026-10-28",
@@ -1733,6 +1827,164 @@
             "research_assignment_weights_2179_20261112/pairwise_dominance.json"
           ],
           "source_sha256": "a035f8407f3b02c1ebb3cec92c5dc7f3c152c2933b4501d637497b8f59e7b2cc"
+        },
+        {
+          "date": "2026-11-24",
+          "component": "Наблюдения и назначение владельца во всей авторской системе",
+          "fact": "У четырёх из пяти отказов 574 все верные слабые рамки не проходят сравнение внешности даже при снятии геометрического ограничения. На пятом кадре лучшая по внешности рамка даёт перекрытие с разметкой 0,476, более точная — 0,747.",
+          "hypothesis": "",
+          "discriminating_check": "Парный пересчёт по зафиксированным координатам и конкурирующим владельцам.",
+          "limitation": "Оцениваются локальные события. Эффект на полный трекер и общая скорость не установлены.",
+          "evidence": [
+            "research_sarov_center_history_20261124/verification.json"
+          ],
+          "source_sha256": "68aa9fa69a512dedb868e057366727c0becdd447ef7e79a05304b9f9bef47ea9"
+        },
+        {
+          "date": "2026-11-25",
+          "component": "Перенос центра машины по точкам после повторного возврата",
+          "fact": "В случае 5 отключение по расхождению центров сработало до назначения на двух кадрах. Номер 5 получил рамку прежней машины на 191. У номера 233 перенос был разрешён, на кадре 540 подтверждён прежний владелец.",
+          "hypothesis": "",
+          "discriminating_check": "Одинаковые детекции и прежний перенос с включённой и выключенной проверкой прогноза. Значение для двух координат зафиксировано до проверки. Владелец определён по разметке после получения траекторий.",
+          "limitation": "Метки отдельных точек отсутствуют. Пользу на группе видео оценивает отдельный этап карточки.",
+          "evidence": [
+            "research_sarov_point_reliability_20261125/audit.json"
+          ],
+          "source_sha256": "a3ccceb0fc56c18d2a9eff16ebeb6c7f87b2c9a5cb2b9386412c397116597bf1"
+        },
+        {
+          "date": "2026-11-25",
+          "component": "Распределение рамок между конкурирующими траекториями",
+          "fact": "У ветви 370 перенос полного центра ни разу не применялся до 353. Допустимый по прогнозу перенос у конкурента 328 изменил назначение на 340. Отмена одного этого воздействия вернула ветви 370 правильного владельца на 347 и 353.",
+          "hypothesis": "Дополнительное условие при изменении владельца общей для двух треков рамки может сократить подмены.",
+          "discriminating_check": "Отменить перенос у одного соседа только на первом кадре расхождения, повторить полное назначение и сравнить последующие наблюдения.",
+          "limitation": "Влияние одного конкурента установлено для этой пары. Общий критерий текущего алгоритма на 30 видео не пройден из-за роста пропусков.",
+          "evidence": [
+            "research_sarov_point_reliability_20261125/first_conflict.json",
+            "research_sarov_point_reliability_20261125/comparison.json"
+          ],
+          "source_sha256": "91d90c8d1edb39445fc821f8b41709ab92b6134e3560e381da2acef3ff1ae514"
+        },
+        {
+          "date": "2026-11-25",
+          "component": "Конкуренция за рамку и история соответствия машины номеру",
+          "fact": "Отмена допустимой поправки 328 передала рамку ветви 370 на 340. В истории официального TrackEval первая машина имела номер 328, вторая — 370. После отмены номера поменялись на 341 и 353. В прежнем опыте по индивидуальному перекрытию рамки смена получателя была истолкована как исправление.",
+          "hypothesis": "История однозначных, взаимно-однозначных наблюдений до сближения поможет выбирать, какой ветви оставить рамку.",
+          "discriminating_check": "Проверены назначения официального оценщика на полном ролике, совпадение суммы смен и судьба обеих машин, а также сырые рамки детектора до конфликта.",
+          "limitation": "Польза нового правила выбора владельца по истории ещё требует отдельного опыта. Покадровый и последовательный критерии отвечают на разные вопросы.",
+          "evidence": [
+            "research_sarov_contested_assignment_20261125/official_owners.json",
+            "research_sarov_contested_assignment_20261125/detection_history.json"
+          ],
+          "source_sha256": "ca1f03dfe69216e267abc72f171bf67fefa679163a3c5251fd7e4d5aefde9e23"
+        },
+        {
+          "date": "2026-09-13",
+          "registered": "2026-11-29",
+          "component": "Уверенность во втором проходе блокировала слабые продолжения",
+          "fact": "Во втором проходе назначения ByteTrack стоимость 1 − IoU × confidence при confidence 0,20 составляет не менее 0,80 даже для совпадающих рамок. Предел равнялся 0,50. На 12 видео переход к одной геометрии дал 949 назначений во втором проходе. Верные выдачи выросли с 17 809 до 18 244, ложные с 1 954 до 2 426.",
+          "limitation": "Сравнение установленной версии с геометрическим вариантом на сентябрьском пилоте. Применять ко всем слабым рамкам или менять детектор из результата не следует.",
+          "evidence": [
+            "runs/tracker1_gate_pilot_v2/results.csv",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_limit/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_pool/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_cell/result.json"
+          ],
+          "source_sha256": "2b8aa46a7e53a0f6d3cb52133e701c6f2fcd46658c71d82a236cad53099620f4",
+          "chat_source": {
+            "thread": "01a09665-145a-7f03-8e17-c4fe833978db",
+            "message": "msg_03af92a7a85b04d5016aa6b91695a887d280ff4c88d57929c1",
+            "msk": "2026-09-13T17:55:05.890000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-29",
+          "component": "Устойчивые слабые рамки породили ложные новые номера",
+          "graph_id": "weak-birth-false-ids-20261129",
+          "fact": "На 54 полных видео новый модуль впервые нашёл четыре машины. Он также выдал 35 новых номеров без единого сопоставления с размеченной машиной. Общий IDF1 снизился в каждой из трёх групп.",
+          "limitation": "Результат относится к генератору новых номеров по свободным цепочкам. Отбор использовал геометрию, оценки детектора и историю рамок.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/weak_birth/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/weak_birth/examples.json"
+          ],
+          "source_sha256": "49b51ec531f7dc3f8b38ef2d241d2fae2c396d372076e5fa26a896657677b9ad",
+          "registered": "2026-11-29"
+        },
+        {
+          "date": "2026-11-29",
+          "component": "Запрет по ближней рамке увеличил число пропусков",
+          "graph_id": "depth-order-suppression-20261129",
+          "fact": "На 32 видео запрет выдачи при покрытии более половины ближним автомобилем сократил число ложных рамок с 5641 до 5595. Число пропусков выросло с 15664 до 16040, IDF1 снизился с 70,581% до 70,259%.",
+          "limitation": "Ближняя машина определялась по нижнему краю рамки. Истинные глубины и площадь видимого фрагмента не измерялись.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/visibility_order/result.json"
+          ],
+          "source_sha256": "e2319b539e6d2368c2b1775db35f3b57964edc1b9eaefd27062ecae2dc4cb234",
+          "registered": "2026-11-29"
+        },
+        {
+          "date": "2026-12-01",
+          "component": "Первая ступень возвращает чужой номер после пропуска",
+          "graph_id": "lost-first-assignment-20261201",
+          "fact": "На трёх разных поездках потерянный номер оказался единственной допустимой парой для рамки нового владельца. Отмена одного назначения изменила внутренний номер во всех трёх повторах. На кадре 657 сохранение последней измеренной рамки вернуло активный номер 681. На следующем размеченном кадре 663 система вновь выдала 682.",
+          "limitation": "На 43 других полных видео исходный IDF1 73,00264%, с последней рамкой 73,03595%. Парный интервал включает ноль. Вклад ядра отдельно не измерялся.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_return_owner/verified.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_return_owner/РЕЗУЛЬТАТ.md",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_active_measurement/focus_timeline.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_active_measurement/panel.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_rival/РЕЗУЛЬТАТ.md"
+          ],
+          "source_sha256": "c2ea78d7344c074924334b95425d4ea82227e1a07ac35270a4c62596166e237d",
+          "registered": "2026-12-01"
+        },
+        {
+          "date": "2026-12-01",
+          "registered": "2026-12-01",
+          "component": "Прогноз двух потерянных ветвей исключил прежнего владельца",
+          "graph_id": "two-lost-owners-return-20261201",
+          "fact": "На кадре 972 прежняя ветвь 880 получила цену 0,93511 и не прошла допуск 0,8. Чужая ветвь 806 получила 0,76394. Изолированная замена этой пары вернула обеим машинам прежние публичные номера и 15 правильных назначений за видео. На 974 уже требовалось также сохранить назначенную ветвь после удаления дубликатов.",
+          "limitation": "Данный случай использован при выборе правила. Подсказка при изолированной замене состояла из номера строки, владельца и момента. Проверка общего правила по поездкам ведётся отдельной карточкой.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/case_review/first_return/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/case_review/cost/comparison.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/РЕЗУЛЬТАТ.md",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_lost_pair_history/pilot.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_lost_pair_history/РЕЗУЛЬТАТ.md",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_lost_pair_history/train.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_lost_pair_history/double_switch/result.json"
+          ],
+          "source_sha256": "71fa330c1a725aa9a7212dd44f4f782aaa2c6ea749fb0572f10d5d1dd19b8805"
+        },
+        {
+          "date": "2026-12-01",
+          "registered": "2026-12-01",
+          "graph_id": "duplicate-wrong-survivor-20261201",
+          "component": "При удалении дубликата сохранялся номер соседней ветви",
+          "fact": "На b1e9ee0e-67e26f2e разница начала двух номеров в 14 кадров исключала проверку дублирования. Изолированное разрешение пары убрало лишние рамки на 123 размеченных кадрах. Сохранение старшего номера 9 привело к потере 58 верных назначений. На тех же самых координатах сохранение номера 41 вернуло все 58.",
+          "limitation": "Частный контроль использовал известную пару. Самостоятельная версия для близких по возрасту номеров не дала прироста вне исходной поездки на 36 видео.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_duplicate_age/owner_only/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_lost_pair_history/attribution/false_track/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_duplicate_age/РЕЗУЛЬТАТ.md",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_duplicate_observed/train.json"
+          ],
+          "source_sha256": "557ea7a3dd1a05a60160c677d7c5e8243af39795fb6ce2c601b052f390613b04"
+        },
+        {
+          "date": "2026-12-01",
+          "registered": "2026-12-01",
+          "graph_id": "lost-state-ineligible-weak-observation-20261201",
+          "component": "Потерянный номер в памяти исключался до сравнения со слабой рамкой",
+          "fact": "Из 46 пропущенных наблюдений, где нашлась подходящая слабая рамка и был известен прежний владелец, в 37 прежняя ветвь оставалась в памяти. Первый проход не назначил ей сильную рамку, а во второй её не включили из-за состояния «потеряна». Это повторилось в 12 поездках. До сравнения со слабой рамкой дошли четыре прежних владельца.",
+          "limitation": "Наблюдения выбраны около конкуренции активной и потерянной ветвей. Доля относится к этим пропускам. Доступ прежнего номера не гарантирует, что система правильно выберет его среди других ветвей.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_pool/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/weak_cell/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/РЕЗУЛЬТАТ.md"
+          ],
+          "source_sha256": "29d166c98cc105af6b4afe52be5c313c43b3d730c9bc3c1c2bd6c561742e2e7b"
         }
       ],
       "revisions": [
@@ -2105,6 +2357,12 @@
           "field": "next_check",
           "old": "Не подбирать шкалу дальше. Проверить целевые ранниеL1/L2/L3карты как отдельную замену представления: отличие от34выходныхтипов и прежних ранних считывателей, первичная литература, общая причинная история и математика контроля по обычному входу до регистрации нового опыта. Возможная польза не доказана; дефект ядра не установлен.",
           "reason": "Автор запросил отчёт и перенос к другой узкой проблеме; прежний кандидат не запускается автоматически."
+        },
+        {
+          "date": "2026-11-24T07:32:08+03:00",
+          "field": "next_check",
+          "old": "Пространственный считыватель пока отложен для накопления результатов. Отчёт dissertation/reports/Сохранение личности объектов — результаты проверок и продолжение.pdf; перенос research_identity_handoff_20261109/ПРОМПТ_НОВОГО_ЧАТА.txt. Следующий рекомендуемый отдельный узел — судьба выбранного трека при обработке дубликатов, сначала проверка актуальности по сохранённым данным. Проблема личности открыта; новый запуск считывателя не разрешён этой записью.",
+          "reason": "Измерены доступность наблюдений и выбор среди всех конкурентов."
         }
       ]
     },
@@ -2155,6 +2413,26 @@
           "source": "runs/spatial_identity_maps_20261107/competitor_histories.json",
           "sha256": "6edb81cc60efc824825cda96b554c7a01a13f04f3f12b244edb11f3adb33141c",
           "claim": "Проверка этой версии пространственного решения и исходного общего назначения"
+        },
+        {
+          "source": "runs/runtime_benchmark/fp16_detection_match.json",
+          "sha256": "1e3ca276745be4e54595dcf7d6016d4cb8796770060d44391e825c584c027efb",
+          "claim": "13.09.2026 — Замер другой точности менял входные рамки трекера"
+        },
+        {
+          "source": "runs/qmatch_flyvis_gate_all_current/report.json",
+          "sha256": "f9d5d88dd73860e7de1fb773593cae20c7b5ac9e19ea4cc80d99accb9a3fdb8e",
+          "claim": "15.09.2026 — Обучающая опора отличается от рабочего прогноза трека"
+        },
+        {
+          "source": "research_spatial_identity_20261107/candidate_cost_report.json",
+          "sha256": "480feb453fec447d4dbf3536ef80bd72724358ae3efe00c1d0612d2d5b317a45",
+          "claim": "07.11.2026 — Локально допустимая пара не равнялась назначению трекера"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/work_schedule/verified.json",
+          "sha256": "3e31e807fbb6dd88a87bf10b3e04a1bedac95c97d4c7833271a037c9f5a1db2f",
+          "claim": "На 36 видео в учебный список вошли 5972 спора. Рабочий контроллер при сохранении исходной ветви рассмотрел бы 2966, в обоих списках 1913. Очередь пропускает споры других пар, пока занята следующие шесть кадров. В прямом повторе двух целых видео совпали 12 и 52 решения; на 12 общих примерах совпали все 58 признаков."
         }
       ],
       "cards": [
@@ -2176,7 +2454,7 @@
         "P5"
       ],
       "first_seen": "2026-10-28",
-      "updated": "2026-11-12",
+      "updated": "2026-12-02",
       "cases": [
         {
           "date": "2026-10-28",
@@ -2280,6 +2558,76 @@
             "research_identity_holdout_20261112/recovery/assignment_loss_result_v2.json"
           ],
           "source_sha256": "2d6e81a620d01467f8d0a437282fec1a97cbd6d1adea76ff5a9d447a38fcd706"
+        },
+        {
+          "date": "2026-09-13",
+          "registered": "2026-11-29",
+          "component": "Замер другой точности менял входные рамки трекера",
+          "fact": "При историческом сравнении FP16 и FP32 (16 и 32 бита на число) на тех же 100 кадрах детектор дал 5 717 и 5 724 рамки. Число рамок совпало только на 80 кадрах. Разницу результатов таких двух запусков нельзя целиком приписать сопоставлению.",
+          "limitation": "Это проверка сопоставимости замеров скорости и входов. Потеря IDF1 и дефект детектора в ней не установлены.",
+          "evidence": [
+            "runs/runtime_benchmark/fp16_detection_match.json",
+            "runs/runtime_benchmark/tracker_runtime_fp16_100_v2.json"
+          ],
+          "source_sha256": "1e3ca276745be4e54595dcf7d6016d4cb8796770060d44391e825c584c027efb",
+          "chat_source": {
+            "thread": "01a09665-145a-7f03-8e17-c4fe833978db",
+            "message": "msg_03af92a7a85b04d5016aa5d827c51887d2bc666fb1443b0ab1",
+            "msk": "2026-09-13T01:55:30.579000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-09-15",
+          "registered": "2026-11-29",
+          "component": "Обучающая опора отличается от рабочего прогноза трека",
+          "fact": "Метка раннего считывателя строилась по двум обнаружениям с известной по разметке принадлежностью. В рабочем трекере текущую рамку сравнивают с предсказанным состоянием трека. В первичном отчёте три отложенных видео оценивают пары обнаружений, и по ним нельзя установить качество назначения рабочих прогнозов.",
+          "limitation": "Проверено различие определений входа. Размер потери IDF1 именно из-за этого различия не измерен.",
+          "evidence": [
+            "runs/qmatch_flyvis_gate_all_current/report.json",
+            "scripts/evaluate_flyvis_qmatch_gate.py",
+            "tracking/xywh_bytetrack.py"
+          ],
+          "source_sha256": "f9d5d88dd73860e7de1fb773593cae20c7b5ac9e19ea4cc80d99accb9a3fdb8e",
+          "chat_source": {
+            "thread": "01a09665-145a-7f03-8e17-c4fe833978db",
+            "message": "msg_03af92a7a85b04d5016aa9a7be93a487d2b953fd784048ca96",
+            "msk": "2026-09-15T23:17:17.196000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-07",
+          "registered": "2026-11-29",
+          "component": "Локально допустимая пара не равнялась назначению трекера",
+          "fact": "Для запросов 29017 и 29057 у каждого одно из двух рёбер проходило локальный порог стоимости. В точном повторе геометрии исходный трекер в обоих случаях не назначил цели ни одну детекцию. Пары с двумя поисковыми кандидатами сами по себе не доказывают конкуренцию между ними в итоговом назначении.",
+          "limitation": "Распределение кандидатов между другими треками в этой пробе не экспортировали. Передачу рамки конкретному сопернику эти данные не устанавливают.",
+          "evidence": [
+            "research_spatial_identity_20261107/candidate_cost_report.json",
+            "research_spatial_identity_20261107/tracker_recovery_probe.json"
+          ],
+          "source_sha256": "480feb453fec447d4dbf3536ef80bd72724358ae3efe00c1d0612d2d5b317a45",
+          "chat_source": {
+            "thread": "01a1b724-6522-7a71-a37e-1c8418a196e6",
+            "message": "msg_0b3c894b1c68ac1f016aef830e01c487d281a5ecff59916ab3",
+            "msk": "2026-11-07T22:59:30.566000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-12-02",
+          "registered": "2026-12-02",
+          "component": "Учебный список споров расходится с рабочей очередью назначения",
+          "graph_id": "working-owner-queue-differs-from-training-pairs-20261202",
+          "fact": "На 36 видео в учебный список вошли 5972 спора. Рабочий контроллер при сохранении исходной ветви рассмотрел бы 2966, в обоих списках 1913. Очередь пропускает споры других пар, пока занята следующие шесть кадров. В прямом повторе двух целых видео совпали 12 и 52 решения; на 12 общих примерах совпали все 58 признаков.",
+          "limitation": "Результат относится к очереди при сохранении исходного назначения. Влияние выбора учебных примеров на самостоятельный IDF1 требует испытания на полных поездках.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/work_schedule/verified.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/work_schedule/schedule.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/work_schedule/РЕЗУЛЬТАТ.md",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/work_schedule/protocol.md"
+          ],
+          "source_sha256": "3e31e807fbb6dd88a87bf10b3e04a1bedac95c97d4c7833271a037c9f5a1db2f"
         }
       ]
     },
@@ -2319,6 +2667,26 @@
           "source": "runs/flyvis_readout_comparison_20261107/independent_audit.json",
           "sha256": "57ced62f253c2430e6049f0ffd54abd9b427ee8e4599cc62101c8a59df8fc10b",
           "claim": "Сравнение четырёх считывателей на фиксированных признаках; не результат полного трекера"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/fragment_capacity/РЕЗУЛЬТАТ.md",
+          "claim": "Разделение номера после пропуска на 167 видео",
+          "sha256": "31294639bcfedc9912835d80e85ed521057c5317fbc3b9a6bb66fc282211f32a"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/stitch_watch/v2/known_owner/result.json",
+          "claim": "Контроль с известным владельцем при 571 сшивке",
+          "sha256": "21da75700e6c0ff2558b9304d44ea890dea05fa344d2a724dcbb809ffbe387d8"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/fragment_late_observation/inventory.json",
+          "claim": "Подтверждение возврата пропускает наблюдение в другом кадре",
+          "sha256": "997a9690c9f5ff8372a6acc4346f15fb05025452c9e00b64a34735b08059f8e0"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/fragment_joint_capacity/result.json",
+          "sha256": "689ed7436f38668d0dcc8efbea109bd1197caf39755c0ca5c2e086697cc9155a",
+          "claim": "Разделение смешанного номера открывает возврат его частей"
         }
       ],
       "cards": [
@@ -2330,7 +2698,7 @@
         "P4"
       ],
       "first_seen": "2026-10-28",
-      "updated": "2026-11-07",
+      "updated": "2026-12-01",
       "cases": [
         {
           "date": "2026-10-28",
@@ -2383,6 +2751,35 @@
               "claim": "Сравнение четырёх считывателей на фиксированных признаках; не результат полного трекера"
             }
           ]
+        },
+        {
+          "date": "2026-12-01",
+          "component": "Подтверждение возврата пропускает наблюдение в другом кадре",
+          "graph_id": "single-frame-return-evidence-20261201",
+          "fact": "Из 129 известных связей с отсутствующей новой ветвью на шестом кадре 56 имели наблюдение в следующие шесть кадров. До считывателя дошли 46. На 131 полном видео задержка до следующего наблюдения дала 72,55731% IDF1 против 72,55938% при прежнем ожидании, число смен снизилось с 3922 до 3915.",
+          "limitation": "Связи отобраны в отдельной диагностике по разметке. Самостоятельная система принимала решения по доступным наблюдениям.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/fragment_late_observation/inventory.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/fragment_late_observation/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_return_owner/assignment/result.json"
+          ],
+          "source_sha256": "997a9690c9f5ff8372a6acc4346f15fb05025452c9e00b64a34735b08059f8e0",
+          "registered": "2026-12-01"
+        },
+        {
+          "date": "2026-12-01",
+          "component": "Разделение смешанного номера открывает возврат его частей",
+          "graph_id": "joint-fragment-ceiling-20261201",
+          "fact": "На 167 полных видео исходный IDF1 72,10508%. С известными владельцами разрез номера и последующее соединение фрагментов через пропуски до 120 кадров дали 77,47651%, без ограничения длительности — 78,77417%. Верхняя оценка для зафиксированных разрезов и неперекрывающихся цепочек составила 79,51739%.",
+          "limitation": "Использовалась вся разметка траекторий. Автономное достижение этих чисел не установлено. Граница относится к конкретным разрезам и сохранённым рамкам.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/fragment_joint_capacity/result.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/fragment_joint_capacity/РЕЗУЛЬТАТ.md",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/gone_links/independent.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/native_sequence/accept_proposal/independent.json"
+          ],
+          "source_sha256": "689ed7436f38668d0dcc8efbea109bd1197caf39755c0ca5c2e086697cc9155a",
+          "registered": "2026-12-01"
         }
       ]
     },
@@ -2396,7 +2793,7 @@
         "Рабочая версия: одна ошибка назначения загрязняет последующую память, поэтому простое накопление прошлого может поддерживать чужой объект.",
         "Вывод из состава меток: наивная точность может выглядеть высокой из-за преобладания положительных, даже если модель не решает трудные случаи. Это не измеренный результат обученной модели."
       ],
-      "next_check": "Готовую матрицу не повторять. Следующая рабочая версия — отделить надёжную опору личности от неоднозначных новых назначений; минимально проверить правило записи памяти против согласованного простого контроля, с вредом при реальной смене внешности. Причинный эффект пока не измерен.",
+      "next_check": "Сначала проверить перенос положения тех историй, у которых своя рамка не доходит до текущего фрагмента. Для доступных своих рамок измерять различение владельцев на реальном составе конкурентов.",
       "closure": "Ошибки памяти и неизвестные метки учитываются явно, а польза истории сверх последнего наблюдения и усреднения подтверждается полной HOTA и ошибками личности.",
       "evidence": [
         {
@@ -2443,6 +2840,31 @@
           "source": "runs/continuation_20261029/bounded_write_mechanism_review/report.json",
           "sha256": "66aceb0c35eb84c8db3d88c2decfd81a8e61f232b234bb8c7c5a0e93395e99ae",
           "claim": "Проверка фактического сокращения давности, не доказательство причинности качества"
+        },
+        {
+          "source": "research_sarov_visibility_20261124/memory_audit.json",
+          "sha256": "13287392bc69ef7864086a8aa22e21c09572859f0007a53a714d3ded57fe9cb7",
+          "claim": "Раздельная история машин"
+        },
+        {
+          "source": "research_sarov_contested_assignment_20261125/official_owners.json",
+          "sha256": "ca1f03dfe69216e267abc72f171bf67fefa679163a3c5251fd7e4d5aefde9e23",
+          "claim": "У 328 и 370 покадровое определение владельца независимо для каждой рамки расходится с историей взаимно-однозначных назначений."
+        },
+        {
+          "source": "research_spatial_identity_20261107/readiness_report.json",
+          "sha256": "bc0c803e88a547a5e86a01854fb795dd63717b121f7b558e2d12e9b2811a9c8b",
+          "claim": "07.11.2026 — В архиве пар отсутствовали карты последнего подтверждённого наблюдения"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/owner_search_motion/pooled.json",
+          "sha256": "f33b423051c421a7831d6f8931cb2aa3fa04c478eff53b5de53d5173b5fa3cbc",
+          "claim": "29.11.2026 — До считывателя не доходили рамки прежнего владельца"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/owner_score_cause/channel_swap.json",
+          "sha256": "dead08087f3f096efe51b074b2dbb3c4b7939fa41aae6a97c5a6b8193944f300",
+          "claim": "29.11.2026 — Один канал изменил назначение в доступной шестёрке"
         }
       ],
       "cards": [
@@ -2465,11 +2887,12 @@
         "identity_repair_combined_assignment_20261112",
         "identity_repair_holdout_recovery_20261112",
         "identity_native_assignment_loss_2179_20261112",
-        "association_weights_2179_copy_20261112"
+        "association_weights_2179_copy_20261112",
+        "sarov_contested_assignment_20261125"
       ],
       "legacy": [],
       "first_seen": "2026-10-28",
-      "updated": "2026-11-12",
+      "updated": "2026-11-29",
       "cases": [
         {
           "date": "2026-10-28",
@@ -2761,9 +3184,151 @@
             "research_assignment_weights_2179_20261112/pairwise_dominance.json"
           ],
           "source_sha256": "a035f8407f3b02c1ebb3cec92c5dc7f3c152c2933b4501d637497b8f59e7b2cc"
+        },
+        {
+          "date": "2026-11-24",
+          "component": "Наблюдения и назначение владельца во всей авторской системе",
+          "fact": "На трёх трудных парах из 16 видео в пяти прошлых кадрах сохранились раздельные истории обеих машин. Выбор по покрытию правильно установил обе личности в одной паре. В двух остальных для одной машины выбрана третья. В первом случае старое верное положение покрыло 0 из 480 пикселей фрагмента, во втором 1 650 из 1 740, но третья машина покрыла все 1 740.",
+          "hypothesis": "",
+          "discriminating_check": "Парный пересчёт по зафиксированным координатам и конкурирующим владельцам.",
+          "limitation": "Оцениваются локальные события. Эффект на полный трекер и общая скорость не установлены.",
+          "evidence": [
+            "research_sarov_visibility_20261124/memory_audit.json"
+          ],
+          "source_sha256": "13287392bc69ef7864086a8aa22e21c09572859f0007a53a714d3ded57fe9cb7"
+        },
+        {
+          "date": "2026-11-25",
+          "component": "Память о владельце при перекрытии рамок",
+          "fact": "На 323 и 329 исходные рамки YOLO для 328 и 370 имели лучшее индивидуальное перекрытие с одной машиной. На 335 исходные рамки лучше совпадали с разными машинами, сглаженные рамки — с одной. На 335 официальная оценка связывала 328 с 00121697, а 370 с 00121702.",
+          "hypothesis": "До конкуренции история двух раздельно наблюдаемых владельцев может ослабить влияние перепутанных прошлых рамок.",
+          "discriminating_check": "Сопоставить разметку с исходными и сглаженными рамками и проверить последовательные назначения TrackEval.",
+          "limitation": "На этом ролике установлено расхождение критериев, правило выбора между владельцами по чистой истории пока не проверено.",
+          "evidence": [
+            "research_sarov_contested_assignment_20261125/official_owners.json",
+            "research_sarov_contested_assignment_20261125/detection_history.json"
+          ],
+          "source_sha256": "ca1f03dfe69216e267abc72f171bf67fefa679163a3c5251fd7e4d5aefde9e23"
+        },
+        {
+          "date": "2026-11-07",
+          "registered": "2026-11-29",
+          "component": "В архиве пар отсутствовали карты последнего подтверждённого наблюдения",
+          "fact": "В архиве 935 запросов на 121 видео для каждого запроса найдена нынешняя пространственная карта, для прошлой подтверждённой позиции готовых карт не оказалось. Сохранены четыре предыдущих входа глаза и маска последнего наблюдения. Карта предыдущего поискового кадра могла включать несколько машин.",
+          "limitation": "Недостаточность сохранённых полей касается этого архивного набора. Она не доказывает потерю состояния работающим ядром.",
+          "evidence": [
+            "research_spatial_identity_20261107/readiness_report.json"
+          ],
+          "source_sha256": "bc0c803e88a547a5e86a01854fb795dd63717b121f7b558e2d12e9b2811a9c8b",
+          "chat_source": {
+            "thread": "01a1b724-6522-7a71-a37e-1c8418a196e6",
+            "message": "msg_0b3c894b1c68ac1f016aef830e01c487d281a5ecff59916ab3",
+            "msk": "2026-11-07T22:59:30.566000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-29",
+          "registered": "2026-11-29",
+          "component": "До считывателя не доходили рамки прежнего владельца",
+          "fact": "При выборе шести ближайших рамок к положению до перекрытия правильные кандидаты в одном случае оказались на местах 12 и 9. На четырёх знакомых отказах перенос центра и резервирование места для владельца обеспечили доступность обеих рамок. Дополнительное резервирование на новых 46 эпизодах дало те же 39 правильных пар с FlyVis, что и один перенос центра.",
+          "limitation": "Измерена доступность рамки и судьба пары в данном отборе. Полный IDF1 из этого опыта неизвестен.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/owner_search_motion/pooled.json",
+            "research_flyvis_full_evaluation_20261128/owner_search_motion/reserve/summary.json"
+          ],
+          "source_sha256": "f33b423051c421a7831d6f8931cb2aa3fa04c478eff53b5de53d5173b5fa3cbc",
+          "chat_source": {
+            "thread": "01a1cc76-a75d-77f1-9825-b9c11e05a048",
+            "message": "msg_0997a3f40f6440f3016b0b613f32e087d2bdd337e5e1b2c097",
+            "msk": "2026-11-29T02:18:44.649000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-29",
+          "registered": "2026-11-29",
+          "component": "Один канал изменил назначение в доступной шестёрке",
+          "fact": "На кадре 96 видео 01e57e3f-94948016 при неизменных шести кандидатах обмен картами только TmY13 между своей и соседней машиной перевернул назначение в пользу своей. До вмешательства сосед получил 0,708 и своя 0,547. Остальные 33 одиночные замены пару на этом кадре не исправили.",
+          "limitation": "Контроль причинно проверяет вклад канала для конкретного назначения. Причина в пикселях и перенос результата на другие отказы остаются открытыми.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/owner_score_cause/channel_swap.json",
+            "research_flyvis_full_evaluation_20261128/owner_score_cause/mechanisms.json"
+          ],
+          "source_sha256": "dead08087f3f096efe51b074b2dbb3c4b7939fa41aae6a97c5a6b8193944f300",
+          "chat_source": {
+            "thread": "01a1cc76-a75d-77f1-9825-b9c11e05a048",
+            "message": "msg_0997a3f40f6440f3016b0b666ddcb487d2811e8d9d8c6087b4",
+            "msk": "2026-11-29T02:40:58.242000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-29",
+          "component": "Шлейф передал номер 728 соседней машине",
+          "graph_id": "trail-wrong-owner-20261129",
+          "fact": "На ролике 011ad6b2-f34fd564 шлейф присвоил номер 728 продолжению с исходным номером 740. На сверенных кадрах 1158 и 1170 разметка указывает разных физических владельцев 00065133 и 00065135.",
+          "limitation": "Это конкретная неверная связь в версии со шлейфом. Рамки и их координаты при вмешательстве совпадали.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/trail_without_gap/examples_certified.json",
+            "research_flyvis_full_evaluation_20261128/flow_trust/trail_without_gap/verification.json"
+          ],
+          "source_sha256": "1fe613902534cb1e931832df257683efc563160d870a318589637c3b6396428f",
+          "registered": "2026-11-29"
         }
       ],
       "history": [
+        {
+          "date": "2026-11-25",
+          "component": "Подтверждение приватной ветви после перекрытия",
+          "fact": "В эксперименте с хранением штатного состояния обе машины сохранены у 227/281 и на пяти сопоставимых поздних свидетелях. У 00119417 состояние с 251 позволяет опубликовать 32889 на 261 и 33109 на 264. Двухкадровый срок теряет эту машину. На 30 поздних независимых окнах обе защиты снижают число смен 40→33 и пропусков 294→291. Приватная ветвь добавляет две несопоставленные строки относительно запрета, включая известный межклассовый конфликт.",
+          "hypothesis": "При выпуске свободной рамки можно проверять конкуренцию классов и геометрическое качество, сохраняя её состояние до достаточного наблюдения.",
+          "discriminating_check": "Сравнить все сохранённые варианты на том же временном окне, выделить причину каждой несопоставленной выдачи и повторить обе ветви на кадре 264.",
+          "limitation": "Временные окна по 31 кадру и фиксированные свидетели. Нативные веса и оценка полного трекера отдельно.",
+          "evidence": [
+            "research_owner_identity_training_20261125/duplicate_birth_pending_transfer.json",
+            "research_owner_identity_training_20261125/duplicate_birth_pending.json"
+          ],
+          "source_sha256": "e2365b790861169225fc19add4523e8181d1e37c0d61f68ace8294608410554c"
+        },
+        {
+          "date": "2026-11-25",
+          "component": "Инициализация второй ветви в уже занятой группе рамок",
+          "fact": "У 227 исключение трёх повторных рождений сохраняет два номера на 251–275. На 30 ранних окнах есть малый положительный результат. Но на b1f4491b-cf446195 отмена только рождения 32074 с IoU 0,9601 устраняет подтверждённый номер 1110 и лишает выдачи машину 00119417 на 264. Правильная строка 33109 с уверенностью 0,7682 создаёт новую неподтверждённую 1142. Две разные машины сохранялись в штатной выдаче.",
+          "hypothesis": "Сохранение неопубликованного состояния до независимого наблюдения может различать повторное рождение и реальное перекрытие.",
+          "discriminating_check": "Повторить пилот 227 и подтверждённый контрпример 00119417 с одним правилом, отделить сохранение состояния, появление самостоятельной рамки и задержку её выдачи.",
+          "limitation": "Устранение первого рождения причинно проверено на конкретных отрезках. IoU сам по себе не подтверждает принадлежность при перекрытии, HOTA полной системы не измерялась.",
+          "evidence": [
+            "research_owner_identity_training_20261125/duplicate_birth_stress_single.json",
+            "research_owner_identity_training_20261125/duplicate_birth_transfer.json"
+          ],
+          "source_sha256": "d30d64759aafaad450af17e3b6e77b698fb7ff4f541773d07549c27f9a37c04c"
+        },
+        {
+          "date": "2026-11-25",
+          "component": "Отложенный перенос защиты при совпадении старых претензий",
+          "fact": "На 26 отложенных событиях оба FlyVis и яркость не остановили ни одного из четырёх чужих возвратов и заблокировали один правильный 132. Старая рамка 258, единственный более сильный претендент, имеет IoU 0,0082 с допустимой отдельной машиной. При блокировке 132 владелец остаётся видимым под другим номером в пяти размеченных наблюдениях. У 227 и 357 доказаны другие барьеры, отсечение сильной строки по цене и сочетание слабой уверенности с ошибкой центра соответственно.",
+          "hypothesis": "Надёжность старого конкурента и геометрическую доступность своей рамки следует проверять до блокировки.",
+          "discriminating_check": "Сравнить одинаковые рамки и пары до решения, оценивать последствия на отложенных штатных возвратах, записывать смены номера отдельно от потери физического наблюдения.",
+          "limitation": "Проверены выборочные возвраты с заранее замороженными событиями. Причинные подстановки центра или размеров используют известную правильную строку. Полная HOTA не измерялась.",
+          "evidence": [
+            "research_owner_identity_training_20261125/lost_rival_transfer_root.json",
+            "research_owner_identity_training_20261125/lost_rival_transfer_audit.json"
+          ],
+          "source_sha256": "112775d6b82b6bdccabf7653b54833da1eecbcce759fa8417d1e7f73041d5710"
+        },
+        {
+          "date": "2026-11-25",
+          "component": "Память владельцев, первая стадия сопоставления и публикация номера",
+          "fact": "В b20e291a-6012d836 обе версии FlyVis выявили общую претензию 486 и 365 к строке 9754 на 162. Исключение одной пары убрало чужой 486 на 164. Совместное подтверждение с четырьмя кадрами ожидания сохранило оба номера на 170 и 7 из 7 доступных размеченных наблюдений после 170. Контроль яркости дал 3 из 7, контроль без ядра 1 из 7.",
+          "hypothesis": "Спор двух историй можно выявлять автоматически до назначения и разрешать при появлении двух раздельных рамок. На новых эпизодах это ещё предстоит проверить.",
+          "discriminating_check": "Сопоставить неизменный стенд, ту же блокировку с контролем без ядра и с FlyVis. Заранее определить выбор соперника и начало ожидания, отдельно считать задержки, ложные возвраты и пропуски.",
+          "limitation": "Один эпизод, роли соперников заданы и длина ожидания выбрана по этому эпизоду. Полная HOTA и скорость не измерялись.",
+          "evidence": [
+            "research_owner_identity_training_20261125/lost_rival_conflict.json"
+          ],
+          "source_sha256": "b6f92e2d8adff3e39a7c18d67f34a30c81314492ad7e7a70ef8ae86747283831"
+        },
         {
           "date": "2026-11-13",
           "component": "Память и внешнее сопоставление всей системы",
@@ -2802,6 +3367,14 @@
             "research_yolo26seg_20261114/holdout/seek_failure_receipt.json"
           ],
           "source_sha256": "8a2752c791b9e68dc28b440b4127dd2f155f1aee30f7f33a983dcc3eafe925e8"
+        }
+      ],
+      "revisions": [
+        {
+          "date": "2026-11-24T07:32:08+03:00",
+          "field": "next_check",
+          "old": "Готовую матрицу не повторять. Следующая рабочая версия — отделить надёжную опору личности от неоднозначных новых назначений; минимально проверить правило записи памяти против согласованного простого контроля, с вредом при реальной смене внешности. Причинный эффект пока не измерен.",
+          "reason": "Измерены доступность наблюдений и выбор среди всех конкурентов."
         }
       ]
     },
@@ -2896,6 +3469,11 @@
           "source": "runs/continuation_20261029/masa_query_audit/controller_result.json",
           "sha256": "babba79278bbf368c414ecd985963b3bb04707274b8236e932640df1e76ad481",
           "claim": "Original full-audit failure retained"
+        },
+        {
+          "source": "runs/runtime_benchmark/tracker_runtime.json",
+          "sha256": "a3a1b2b02467b72ff87d105ae4ba15d6f882b6a9b668789c308cb5b2d8e2af50",
+          "claim": "13.09.2026 — Цена вычисления движения в раннем трекере"
         }
       ],
       "cards": [
@@ -2904,7 +3482,7 @@
       ],
       "legacy": [],
       "first_seen": "2026-10-28",
-      "updated": "2026-11-12",
+      "updated": "2026-11-29",
       "cases": [
         {
           "date": "2026-10-28",
@@ -3025,6 +3603,35 @@
             "research_weekly_causal_audit_20261112/event_witnesses.json"
           ],
           "source_sha256": "99cdf8cafd2e65ab3c133eb6b248b5003a0d283f76de503e947f0fad5da8b7ca"
+        },
+        {
+          "date": "2026-09-13",
+          "registered": "2026-11-29",
+          "component": "Цена вычисления движения в раннем трекере",
+          "fact": "На 712 одинаковых кадрах четырёх видео связка YOLO26 и раннего FlyVisTracker без декодирования JPEG обрабатывала кадр за 68,335 мс в среднем. С ByteTrack при том же вызове детектора требовалось 29,898 мс, что соответствует 14,63 и 33,45 кадра/с.",
+          "limitation": "Измерение той реализации и того оборудования. Исходные видео имели частоту 5 Гц, перегрузку этого потока числа сами по себе не доказывают.",
+          "evidence": [
+            "runs/runtime_benchmark/tracker_runtime.json"
+          ],
+          "source_sha256": "a3a1b2b02467b72ff87d105ae4ba15d6f882b6a9b668789c308cb5b2d8e2af50",
+          "chat_source": {
+            "thread": "01a09665-145a-7f03-8e17-c4fe833978db",
+            "message": "msg_03af92a7a85b04d5016aa5d827c51887d2bc666fb1443b0ab1",
+            "msk": "2026-09-13T01:55:30.579000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-29",
+          "component": "Память оценщика зависела от наибольшего номера",
+          "graph_id": "trackeval-sparse-number-memory-20261129",
+          "fact": "При оценке TrackEval резервировал массив до максимального номера, а новые номера начинались с миллиарда. После компактного перенумерования при экспорте повторены 120 сравнений на 24 видео. Сохранённые метрики совпали.",
+          "limitation": "Это ограничение оценщика при разреженных номерах. Выходные номера и координаты проверяемого трекера сохранены в исходных файлах.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/weak_birth/evaluation_recovery.json"
+          ],
+          "source_sha256": "b494276226fcdb76ecaf53dcc4338663adf5779d90ea054711e67744f985281e",
+          "registered": "2026-11-29"
         }
       ]
     },
@@ -3579,6 +4186,116 @@
         }
       ],
       "limitations": "Четыре изображения — четыре единицы сводки, не 64 независимых видео; искусственное глобальное движение, не траектории отдельных объектов; одна модель ансамбля; двойная точность; исходная частичная GPU-FP32 серия не принята; абсолютная амплитуда номинальна; это не оценка времени вычисления и не независимый итоговый тест. Испытана только фиксированная половина временных констант; 51 из 65 ограничена численным шагом. Потоковая сверка всей нейросети выполнена на одном случае."
+    },
+    {
+      "id": "С8",
+      "title": "Несогласованные время наблюдения и номер кадра",
+      "status": "partial",
+      "component": "Передача времени, связь аннотаций и изображений, выбор кадра для просмотра",
+      "fact": "В ранней ветви Б1 терялось реальное расстояние между наблюдениями. При архивной привязке и прямой перемотке независимо подтверждены подстановки соседних кадров. Это разные операции, для каждой сохранена отдельная проверка. 2026-10-27 — На кадре 251 видео 015f23ad-5049df48 сохранённые пиксели совпали с последовательным чтением. При прямой перемотке контрольная сумма отличалась, максимальное расхождение яркости составляло 110 уровней.",
+      "hypotheses": [
+        "Влияние каждого расхождения на выдаваемые номера оценивается отдельно по соответствующему запуску."
+      ],
+      "next_check": "Для спорного назначения сопоставить опорное изображение с последовательным декодированием, затем проверить время, действительно переданное между двумя обновлениями состояния.",
+      "closure": "Подтвердить единственность используемых соответствий и длительность переходов на проблемных путях. При нескольких допустимых кадрах оставить привязку неопределённой.",
+      "first_seen": "2026-10-27",
+      "updated": "2026-11-29",
+      "cases": [
+        {
+          "date": "2026-10-27",
+          "registered": "2026-11-29",
+          "component": "Сохранённая область не совпала с произвольным чтением видео",
+          "fact": "На кадре 251 видео 015f23ad-5049df48 сохранённые пиксели совпали с последовательным чтением. При прямой перемотке контрольная сумма отличалась, максимальное расхождение яркости составляло 110 уровней.",
+          "limitation": "Подтверждено для этой области и режима декодирования. Сдвиг на восемь кадров измерялся в другом видео в ноябре.",
+          "evidence": [
+            "runs/recovery_research_20261027/pixel_box_decode_diagnostic.json"
+          ],
+          "source_sha256": "4a885e641362a7d8a5855df6cea2db42b5228e7b415485ee4dacb376f1f5e0ba",
+          "chat_source": {
+            "thread": "01a17478-bf59-7c21-b8c7-e6a26de61b7e",
+            "message": "msg_0dcf11d8fa013a75016ae0e31da3548191a8604d9f1f18d854",
+            "msk": "2026-10-27T20:45:20.462000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-06",
+          "registered": "2026-11-29",
+          "component": "Б1 обрабатывал разные межкадровые интервалы одинаково",
+          "fact": "В прежней ветви Б1 переходы 3→5 и 5→6 давали одинаковое число шагов ядра с одинаковой длительностью шага. В сохранённом примере кадрам 18, 21, 22, 24, 26 соответствуют реальные интервалы 3, 1, 2, 2.",
+          "limitation": "Показан дефект передачи времени в проверенном пути исполнения. Потерю качества всего трекера этим вмешательством не измеряли.",
+          "evidence": [
+            "runs/flyvis_system_audit_20261106/boundary_report.json",
+            "runs/flyvis_system_audit_20261106/saved_evidence.json"
+          ],
+          "source_sha256": "e51a3e6453d0f3a15fcf880e9767b51086b0c24155ad83ab67c1ff716f4fbb26",
+          "chat_source": {
+            "thread": "01a1b1fb-5ba4-7cf1-a3f6-796677816315",
+            "message": "msg_0bca6ffa7c02a2be016aee196245b487d2935717597ab999f1",
+            "msk": "2026-11-06T21:16:46.615000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-28",
+          "registered": "2026-11-29",
+          "component": "Архивный индекс указывал на соседний кадр",
+          "fact": "Для b1cac6a7-04e33135 архивный индекс 561 заменён на 562, для b1d7b3ac-36f2d3b7 индекс 277 заменён на 276. После кодирования правильные кандидаты совпали с опорными изображениями по всем значениям каналов, хотя исходная функция стоимости предпочла соседей.",
+          "limitation": "Это два выявленных случая архивной привязки. Для одного другого клипа разбор сохраняет несколько допустимых привязок.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/alignment_cause.json",
+            "research_flyvis_full_evaluation_20261128/exact_alignment_summary.json"
+          ],
+          "source_sha256": "4758b2aff41f56c79b1427d190ec5bd0b8cc8a52938f1d387c489c064a1dd2f6",
+          "chat_source": {
+            "thread": "01a1cc76-a75d-77f1-9825-b9c11e05a048",
+            "message": "msg_072cdcc0912fc2d2016b0abdf61e0087d2ae5bc97afdc024ee",
+            "msk": "2026-11-28T14:41:58.381000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        },
+        {
+          "date": "2026-11-29",
+          "registered": "2026-11-29",
+          "component": "Прямая перемотка показала кадры с задержкой на восемь",
+          "fact": "В 0030f434-3eb4a3a9 при запросе кадров 104 и 134 декодер вернул изображение последовательных кадров 112 и 142. В другом проверенном ролике позиции 1158 и 1170 совпали. Рисунок заменён изображениями с пиксельной сверкой.",
+          "limitation": "Проверенный сбой затронул подготовку иллюстрации. Оценка метрик использовала последовательную привязку.",
+          "evidence": [
+            "research_flyvis_full_evaluation_20261128/flow_trust/trail_without_gap/illustration_clock.json"
+          ],
+          "source_sha256": "f627c30149fdf5a4ec28330cebd482439afdbcd8a0518a354444291def1e78ac",
+          "chat_source": {
+            "thread": "01a1cc76-a75d-77f1-9825-b9c11e05a048",
+            "message": "msg_0997a3f40f6440f3016b0b9a1538cc87d2870cda3a5ea8b13c",
+            "msk": "2026-11-29T06:21:12.830000+03:00"
+          },
+          "audit": "audit_project_chats_20261129"
+        }
+      ],
+      "evidence": [
+        {
+          "source": "runs/flyvis_system_audit_20261106/boundary_report.json",
+          "sha256": "e51a3e6453d0f3a15fcf880e9767b51086b0c24155ad83ab67c1ff716f4fbb26",
+          "claim": "06.11.2026 — Б1 обрабатывал разные межкадровые интервалы одинаково"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/alignment_cause.json",
+          "sha256": "4758b2aff41f56c79b1427d190ec5bd0b8cc8a52938f1d387c489c064a1dd2f6",
+          "claim": "28.11.2026 — Архивный индекс указывал на соседний кадр"
+        },
+        {
+          "source": "research_flyvis_full_evaluation_20261128/flow_trust/trail_without_gap/illustration_clock.json",
+          "sha256": "f627c30149fdf5a4ec28330cebd482439afdbcd8a0518a354444291def1e78ac",
+          "claim": "29.11.2026 — Прямая перемотка показала кадры с задержкой на восемь"
+        },
+        {
+          "source": "runs/recovery_research_20261027/pixel_box_decode_diagnostic.json",
+          "sha256": "4a885e641362a7d8a5855df6cea2db42b5228e7b415485ee4dacb376f1f5e0ba",
+          "claim": "27.10.2026 — Последовательное чтение и прямая перемотка кадра 251"
+        }
+      ],
+      "cards": [],
+      "legacy": []
     }
   ],
   "patterns": [
@@ -3657,6 +4374,11 @@
           "source": "runs/bbox_normalized_signals_20261108/full/independent_audit.json",
           "sha256": "6b87e885750292971c4776b7c7bb2e498150cb81ecd04f4fad1f6c27ec4301b3",
           "claim": "Независимая проверка этого повтора"
+        },
+        {
+          "source": "research_sarov_832_joint_prompt_20261124/allocation_verification.json",
+          "sha256": "d55f53037399d61290214ca56d70ae9d7cf008eafd6bc394a1a0ba1fbad3c43e",
+          "claim": "Исправление 832 и проверка на соседях"
         }
       ],
       "revisions": [
@@ -3671,6 +4393,20 @@
           "field": "observation",
           "old": "Диагностический запас, качество сохранённых пар или положительный результат на одной части видео не гарантируют пользы полного решения в других условиях. Повтор 08.11: собственная карта и давность добавили правильные условные возвраты, но в полном пилоте выросли FP и условия принятия не пройдены. Это не доказывает общую причину прежних отказов.",
           "reason": "Добавлен полный20valрезультат относительного совмещения и проверено значение счётчика возвратов."
+        }
+      ],
+      "cases": [
+        {
+          "date": "2026-11-24",
+          "component": "Наблюдения и назначение владельца во всей авторской системе",
+          "fact": "В 832 общая маска по двум верным частям возвращает 773 с сохранением семи других назначений. Правило отбора по одной или двум прошлым опорам выбирает эту пару, но на контрольной панели объединяет две из 16 пар разных машин. У обеих ошибок отсутствует подходящая сильная опора второго владельца в предыдущем кадре.",
+          "hypothesis": "",
+          "discriminating_check": "Парный пересчёт по зафиксированным координатам и конкурирующим владельцам.",
+          "limitation": "Оцениваются локальные события. Эффект на полный трекер и общая скорость не установлены.",
+          "evidence": [
+            "research_sarov_832_joint_prompt_20261124/allocation_verification.json"
+          ],
+          "source_sha256": "d55f53037399d61290214ca56d70ae9d7cf008eafd6bc394a1a0ba1fbad3c43e"
         }
       ]
     }

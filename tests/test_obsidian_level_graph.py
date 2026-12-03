@@ -87,3 +87,56 @@ def test_hypothesis_week_uses_month_and_monday_boundaries():
     assert hypothesis_week(date(2026,11,8))==(2,date(2026,11,2),date(2026,11,8))
     assert hypothesis_week(date(2026,11,9))==(3,date(2026,11,9),date(2026,11,15))
     assert hypothesis_week(date(2026,10,31))==(5,date(2026,10,26),date(2026,10,31))
+
+
+def test_problem_calendar_assigns_cases_to_own_dates_and_preserves_other_sections(tmp_path, monkeypatch):
+    from scripts import obsidian_level_graph as graph
+
+    archive_case = dict(date='2026-09-01', fact='Прежнее наблюдение для истории.')
+    chat_case = dict(
+        date='2026-11-07', component='Прямая перемотка показала другой кадр',
+        fact='Пиксели сверены при последовательном чтении.',
+        limitation='Проверка относится к одному ролику.',
+        evidence=['runs/decode/verification.json'], chat_source={'message':'test-message'}
+    )
+    problem = dict(id='С8', title='Время наблюдения', status='partial', first_seen='2026-11-06',
+                   fact='Обнаружено расхождение.',
+                   next_check='Сопоставить кадры по пикселям.', evidence=[], cases=[archive_case])
+    registry = dict(problems=[problem], patterns=[])
+    monkeypatch.setattr(graph, 'GROUPS', ())
+    monkeypatch.setattr(graph, 'system_problems', lambda: registry)
+
+    tree = Tree(tmp_path)
+    tree.add('Проблемы мухи', 'Проблемы мухи')
+    preserved = tree.add('Термины', 'Термины')
+    graph.problems(tree, tmp_path)
+    tree.save()
+    graph_filter = (tmp_path/'.obsidian/graph.json').read_bytes()
+
+    problem['cases'].append(chat_case)
+    graph.publish_system_problems(tmp_path, ['С8'])
+    manifest = graph.read(tmp_path/'.graph-visible.json')
+    key = 'sys-case:С8:test-message'
+    parent, child = (manifest['nodes'][k] for k in ('sys:С8', key))
+    day = manifest['nodes'][child['parent']]
+    week = manifest['nodes'][day['parent']]
+    month = manifest['nodes'][week['parent']]
+    assert day['title'] == '07.11.2026'
+    assert week['title'] == 'Неделя №2' and month['title'] == 'Ноябрь 2026'
+    assert month['parent'] == 'Проблемы мухи'
+    assert child['number'] == day['number']+'.1' and child['date'] == chat_case['date']
+    assert child['path'] in manifest['files']
+    assert manifest['nodes'][preserved]['path'] == tree.nodes[preserved]['path']
+    parent_text = (tmp_path/parent['path']).read_text(encoding='utf8')
+    child_text = (tmp_path/child['path']).read_text(encoding='utf8')
+    day_text = (tmp_path/day['path']).read_text(encoding='utf8')
+    assert '[['+child['path'][:-3]+'|' in day_text
+    assert 'obsidian://open?' in child_text and 'obsidian://open?' in parent_text
+    assert archive_case['fact'] in parent_text
+    assert '#'+ACTIVE in manifest['search'] and ACTIVE in child_text
+    assert '07.11.2026' in child_text and chat_case['fact'] in child_text
+    assert chat_case['limitation'] in child_text and 'verification.json' in child_text
+    assert '[[' not in child_text
+    assert (tmp_path/'.obsidian/graph.json').read_bytes() == graph_filter
+    graph.publish_system_problems(tmp_path, ['С8'])
+    assert graph.read(tmp_path/'.graph-visible.json') == manifest

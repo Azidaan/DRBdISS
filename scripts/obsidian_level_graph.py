@@ -13,11 +13,15 @@ from scripts.obsidian_confirmed_results import GROUPS as RESULT_GROUPS, collect
 from scripts.obsidian_fly_problems import GROUPS, PROBLEMS, status_of
 from scripts.obsidian_system_problems import load as system_problems
 from scripts.obsidian_sarov import create_notes, include_in_graph
+from scripts.obsidian_report import include_in_graph as include_report
+from scripts.obsidian_competitors import include_in_graph as include_competitors
 
 FOLDER = 'Карта проекта'
 ACTIVE = 'граф-проекта/видно'
 SECTION_NAMES = ('Гипотезы', 'Эксперименты', 'Термины', 'Журнал', 'План',
                  'Исследования', 'Проблемы мухи', 'Лучшие результаты')
+PROBLEM_SECTION = 'Проблемы мухи'
+MONTHS = ('Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь')
 COLORS = {'ожидает': 0xe74c3c, 'в-работе': 0xf2c744, 'выполнено': 0x39ab61,
           'без-положительного-итога': 0x9b59b6}
 STATES = {'planned':'запланирован', 'ready':'готов к запуску', 'running':'выполняется',
@@ -177,11 +181,12 @@ class Tree:
         self.nodes[key]=dict(number=number,title=title,section=section,parent=parent,path=path,body=body,color=color)
         return key
 
-    def save(self):
+    def save(self, only=None, section=None):
         # New thematic groups replace obsolete direct leaves. Number them from
         # one instead of inheriting the largest old leaf number (e.g. 121).
         roots={n['parent'] for k,n in self.nodes.items() if k.startswith('topic:') and not n['parent'].startswith('topic:')}
         if any(k.startswith('hyp-month:') for k in self.nodes):roots.add('Гипотезы')
+        if any(k.startswith('problem-month:') for k in self.nodes):roots.add(PROBLEM_SECTION)
         def number_children(parent):
             for ordinal,key in enumerate(self.children.get(parent,[]),1):
                 node=self.nodes[key]
@@ -191,6 +196,8 @@ class Tree:
         for root in roots:number_children(root)
         rendered={}
         for key,node in self.nodes.items():
+            if only is not None and key not in only:continue
+            if section is not None and node['section']!=section:continue
             tags=[ACTIVE]+(['граф-проекта/'+node['color']] if node['color'] else [])
             depth=len(node['number'].split('.'))
             date='дата: "'+node['date']+'"\n' if node.get('date') else ''
@@ -202,7 +209,16 @@ class Tree:
                 item=self.nodes[target]
                 body+='\n\n['+label+'](obsidian://open?vault=ObsidianFlyVis&file='+quote(item['path'][:-3],safe='')+')'
             rendered[node['path']]='\n'.join(line.expandtabs(4).rstrip() for line in body.strip().splitlines())+'\n'
-        assert len(rendered)==len(self.nodes)
+        if section is not None:
+            assert only is None and len(rendered)==sum(n['section']==section for n in self.nodes.values())
+        else:
+            assert len(rendered)==len(self.nodes if only is None else only)
+        if only is not None:
+            # Targeted publication may update a note or add a leaf to its real parent.
+            # Moving or removing a node requires the full graph reconciliation.
+            for key in only:
+                if key in self.old:
+                    assert self.nodes[key]['path']==self.old[key]['path']
         for path,body in rendered.items():
             dest=self.vault/path
             dest.parent.mkdir(parents=True,exist_ok=True)
@@ -211,15 +227,34 @@ class Tree:
                 if old==body:continue
                 if 'граф-проекта/' not in old.split('---\n',2)[1]:raise ValueError('Occupied path: '+path)
             dest.write_bytes(body.encode())
-        for path in {n['path'] for n in self.old.values()}-set(rendered):
+        if only is not None:
+            manifest=dict(self.previous)
+            assert manifest.get('version')==2
+            manifest['nodes']=dict(manifest['nodes'])
+            for key in sorted(only):
+                manifest['nodes'][key]={f:v for f,v in self.nodes[key].items() if f!='body'}
+            previous_paths=set(manifest['files'])
+            manifest['files']=[*manifest['files'],*sorted(set(rendered)-previous_paths)]
+            (self.vault/'.graph-visible.json').write_bytes((json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode())
+            return
+        replaced={n['path'] for n in self.old.values() if section is None or n['section']==section}
+        for path in replaced-set(rendered):
             dest=self.vault/path
             if dest.is_file():
                 text=dest.read_text(encoding='utf8')
                 dest.write_bytes(text.replace(ACTIVE,'граф-проекта/архив',1).encode())
-        meta={k:{f:v for f,v in n.items() if f!='body'} for k,n in self.nodes.items()}
+        meta={k:{f:v for f,v in n.items() if f!='body'} for k,n in self.nodes.items() if n['path'] in rendered}
+        if section is not None:
+            manifest=dict(self.previous)
+            manifest['nodes']={**{k:v for k,v in self.old.items() if v['section']!=section},**meta}
+            manifest['files']=sorted((set(self.previous['files'])-replaced) | set(rendered))
+            (self.vault/'.graph-visible.json').write_bytes((json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode())
+            return
         query=f'path:"{FOLDER}/" tag:#{ACTIVE}'
         manifest=dict(version=2,files=sorted(rendered),nodes=meta,search=query)
         include_in_graph(self.vault, manifest)
+        include_report(self.vault, manifest)
+        include_competitors(self.vault, manifest)
         config=self.vault/'.obsidian/graph.json'
         graph=read(config) if config.exists() else {}
         graph.update(search=manifest['search'],hideUnresolved=True,showAttachments=False,showTags=False,showOrphans=True,
@@ -238,7 +273,6 @@ def hypothesis_week(day):
 def hypotheses(tree,vault,as_of=None):
     today=as_of or datetime.now(timezone(timedelta(hours=3))).date()
     registry=read(ROOT/'experiments/hypothesis_calendar.json')['entries']
-    months=('Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь')
     # Navigation groups are not hypotheses. Each real hypothesis appears once.
     available={p.relative_to(vault).with_suffix('').as_posix()
                for folder in ['Гипотезы — подходы','Гипотезы — трекинг','Гипотезы — ядро FlyVis']
@@ -248,7 +282,7 @@ def hypotheses(tree,vault,as_of=None):
     def day_parent(day):
         month='hyp-month:'+day.strftime('%Y-%m')
         if month not in tree.nodes:
-            tree.add(month,months[day.month-1]+' '+str(day.year),'Гипотезы')
+            tree.add(month,MONTHS[day.month-1]+' '+str(day.year),'Гипотезы')
         number,start,end=hypothesis_week(day)
         week=month+':week:'+str(number)
         if week not in tree.nodes:
@@ -283,7 +317,7 @@ def hypotheses(tree,vault,as_of=None):
     current_number,start,end=hypothesis_week(today)
     current_week=current_month+':week:'+str(current_number)
     if current_week not in tree.nodes:
-        if current_month not in tree.nodes:tree.add(current_month,months[today.month-1]+' '+str(today.year),'Гипотезы')
+        if current_month not in tree.nodes:tree.add(current_month,MONTHS[today.month-1]+' '+str(today.year),'Гипотезы')
         tree.add(current_week,'Неделя №'+str(current_number),current_month,
                  'Текущая неделя: '+start.strftime('%d.%m.%Y')+' — '+end.strftime('%d.%m.%Y')+
                  '. Новых зарегистрированных гипотез пока нет.','в-работе')
@@ -379,26 +413,85 @@ def plan_nodes(tree,vault,plan,catalog):
             tree.add('plan:idea:'+src,c['title'] if c else d.stem,parent,
                      ('Архивная постановка. Код: `'+c['id']+'`.\n\n' if c else '')+original(vault,src))
 
-def problems(tree,vault):
-    for title,keys in GROUPS:
-        branch=tree.add('flygrp:'+title,title,'Проблемы мухи')
-        for key in keys:
-            p=PROBLEMS[key]; status,reason=status_of(key)
-            name=key+' — '+p['title']
-            tree.add('fly:'+key,name,branch,plain(p['essence'])+'\n\n'+plain(reason)+'\n\n'+source_note('10 Проблемы мухи/'+name),
-                     {'решена':'выполнено','частично':'в-работе','открыта':'ожидает'}[status])
+def problems(tree, vault, as_of=None):
+    today=as_of or datetime.now(timezone(timedelta(hours=3))).date()
+    root=tree.nodes[PROBLEM_SECTION]
+    root['body']='Календарь документированных проблем и проверенных случаев. Тематические связи и первичные материалы доступны из записей.'
+    records=[]
+    case_links=[]
+
+    for theme,keys in GROUPS:
+        for ident in keys:
+            problem=PROBLEMS[ident]
+            status,reason=status_of(ident)
+            name=ident+' — '+problem['title']
+            body=f'Тема — {theme}.\n\n'+plain(problem['essence'])+'\n\n'+plain(reason)
+            body+='\n\n'+source_note('10 Проблемы мухи/'+name)
+            records.append(('2026-10-05','fly:'+ident,name,body,
+                            {'решена':'выполнено','частично':'в-работе','открыта':'ожидает'}[status],
+                            'scripts/obsidian_fly_problems.py','Первичная публикация P1–P11, коммит 154391828b5dd29da527dc87af446a3926c315cb.'))
     registry=system_problems()
-    for typ,title in [('problems','Проблемы авторской системы'),('patterns','Наблюдаемые повторения')]:
-        branch=tree.add('sys:'+typ,title,'Проблемы мухи')
-        for item in registry[typ]:
-            body=plain(item.get('fact') or item.get('observation'))
-            for case in item.get('cases',[])[-3:]:
-                body+='\n\n'+case['date']+' — '+plain(case['fact'])
-            body+='\n\n'+plain(item['next_check'])
-            for e in item['evidence']:
-                body+='\n\n'+local_file(e['source'],safe(e['claim']))
-            tree.add('sys:'+item['id'],item['id']+' — '+item['title'],branch,body,
-                     {'open':'ожидает','partial':'в-работе','resolved':'выполнено'}.get(item['status']))
+    for item in [*registry['problems'], *registry['patterns']]:
+        key='sys:'+item['id']
+        is_problem='first_seen' in item
+        body=plain(item.get('fact') or item.get('observation'))
+        cases=item.get('cases',[])
+        for case in [entry for entry in cases if not (entry.get('chat_source') or entry.get('graph_id'))][-3:]:
+            body+='\n\n'+case['date']+' — '+plain(case['fact'])
+        body+='\n\n'+plain(item['next_check'])
+        for source in item['evidence']:
+            body+='\n\n'+local_file(source['source'],safe(source['claim']))
+        if is_problem:
+            records.append((item['first_seen'],key,item['id']+' — '+item['title'],body,
+                            {'open':'ожидает','partial':'в-работе','resolved':'выполнено'}[item['status']],
+                            'experiments/system_problems.json','Дата первого документированного случая в реестре.'))
+        else:
+            records.append(('2026-10-28',key,item['title'],body,'без-положительного-итога',
+                            'dissertation/ЕДИНЫЙ_ПЛАН.md','Запись о создании карты и двух наблюдаемых повторениях от 28.10.2026, 21:13 МСК.'))
+        for case in cases:
+            case_id=case.get('graph_id') or case.get('chat_source',{}).get('message')
+            if not case_id:
+                continue
+            title=case['component']
+            body=f'Проблема {item["id"]} — {item["title"]}.\n\n'+plain(case['fact'])
+            if case.get('limitation'):
+                body+='\n\n'+plain(case['limitation'])
+            for source in case['evidence']:
+                body+='\n\n'+local_file(source,Path(source).name)
+            case_key='sys-case:'+item['id']+':'+case_id
+            records.append((case['date'],case_key,title,body,None,
+                            'experiments/system_problems.json','Дата документированного случая в истории проблемы.'))
+            case_links.append((key,case_key))
+
+    def week_node(day):
+        month='problem-month:'+day.strftime('%Y-%m')
+        if month not in tree.nodes:
+            tree.add(month,MONTHS[day.month-1]+' '+str(day.year),PROBLEM_SECTION)
+        number,start,end=hypothesis_week(day)
+        week=month+':week:'+str(number)
+        if week not in tree.nodes:
+            current=start<=today<=end
+            body=f'Период с {start:%d.%m.%Y} по {end:%d.%m.%Y}.'
+            tree.add(week,'Неделя №'+str(number),month,body,'в-работе' if current else None)
+            tree.nodes[week].update(week_start=start.isoformat(),week_end=end.isoformat(),current_week=current)
+        return week
+
+    for value,key,title,body,color,source,locator in sorted(records):
+        day=date.fromisoformat(value)
+        day_key='problem-day:'+value
+        if day_key not in tree.nodes:
+            tree.add(day_key,day.strftime('%d.%m.%Y'),week_node(day),'Документированные проблемы и случаи этого дня.')
+            tree.nodes[day_key]['date']=value
+        dated=f'Дата записи — {day:%d.%m.%Y}. {locator}\n\n'
+        tree.add(key,title,day_key,dated+body+'\n\n'+local_file(source,'Источник даты'),color)
+        tree.nodes[key].update(date=value,date_source=source,date_locator=locator)
+
+    current_week=week_node(today)
+    if not tree.children[current_week]:
+        tree.nodes[current_week]['body']+=' За эту неделю в календаре пока нет записей.'
+    for main,case_key in case_links:
+        tree.stealth[main].append((case_key,tree.nodes[case_key]['title']))
+        tree.stealth[case_key].append((main,tree.nodes[main]['title']))
 
 def used_literature(tree):
     registry=ROOT/'experiments/useful_literature.json'
@@ -417,6 +510,28 @@ def used_literature(tree):
             assert target in tree.nodes,target
             tree.stealth[key].append((target,tree.nodes[target]['title']))
             tree.stealth[target].append((key,'Литературное основание — '+source['title']))
+
+
+def publish_system_problems(vault, ids=()):
+    tree=Tree(vault)
+    if PROBLEM_SECTION not in tree.old:
+        raise ValueError('Для обновления календаря требуется ранее сформированная Карта проекта.')
+    tree.add(PROBLEM_SECTION,PROBLEM_SECTION)
+    problems(tree,vault)
+    for ident in ids:
+        key='sys:'+ident
+        if key not in tree.nodes:
+            raise ValueError('Неизвестная проблема системы: '+ident)
+    registry=ROOT/'experiments/useful_literature.json'
+    if registry.exists():
+        for source in read(registry)['sources']:
+            key='literature:'+source['id']
+            for target in source['related']:
+                if target in tree.nodes and key in tree.old:
+                    tree.nodes[key]=dict(tree.old[key],body='')
+                    tree.stealth[target].append((key,'Литературное основание — '+source['title']))
+    tree.save(section=PROBLEM_SECTION)
+    return sum(n['section']==PROBLEM_SECTION for n in tree.nodes.values())
 
 
 def build(vault):
